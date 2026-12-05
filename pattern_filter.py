@@ -73,16 +73,11 @@ class PatternFilter:
         for end_index, (pat, cat) in self.automaton.iter(text):
             detected_categories.add(cat)
         
-        if self.combined_regex:
-            for match in self.combined_regex.finditer(text):
-                for group_name, value in match.groupdict().items():
-                    if value is not None:
-                        detected_categories.add(self.combined_regex_map[group_name])
-                        break
-        else:
-            for regex, cat in self.regex_patterns:
-                if regex.search(text):
-                    detected_categories.add(cat)
+        # 패턴마다 따로 검사합니다. 합친 정규식(교대 |)은 한 위치에서 먼저 맞은
+        # 패턴만 잡으므로(예: 핸드폰번호가 전화번호에 가려짐) 카테고리를 놓칩니다.
+        for regex, cat in self.regex_patterns:
+            if regex.search(text):
+                detected_categories.add(cat)
         
         detected = len(detected_categories) > 0
         return detected, list(detected_categories)
