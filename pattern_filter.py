@@ -7,7 +7,7 @@ class PatternFilter:
         """
         :param pattern_file: 패턴 목록을 담은 JSON 파일 경로.
         """
-        self.pattern_file = 'patterns.json'
+        self.pattern_file = pattern_file
         self.literals = {}          # literal 패턴: {패턴: 카테고리}
         self.regex_dict = {}        # 원본 regex 패턴: {패턴: 카테고리}
         self.regex_patterns = []    # 기존 방식: list of (compiled_regex, 카테고리)
